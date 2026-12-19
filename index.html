@@ -20,11 +20,15 @@ main{max-width:760px;margin:0 auto;padding:18px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
 .q h2{font-size:1rem;margin:0 0 12px;font-weight:600}
 .q h2 span{color:var(--accent);margin-right:6px}
-.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;margin:0 0 8px;font:inherit;cursor:pointer;color:var(--ink)}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:12px;margin:0 0 10px;font:inherit;cursor:pointer;color:var(--ink);min-height:52px}
+.opt .ltr{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.opt .txt{padding-top:4px}
 .opt:hover:not([disabled]){border-color:var(--accent)}
 .opt[disabled]{cursor:default}
 .opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.right .ltr{background:var(--ok)}
 .opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt.wrong .ltr{background:var(--bad)}
 .fb{display:none;margin-top:10px}
 .fb.show{display:block}
 .verdict{font-weight:700;margin:0 0 6px}
@@ -120,7 +124,7 @@ function render(){
   const order=[0,1,2,3].sort((a,b)=>((a*7+i*3)%5)-((b*7+i*3)%5));
   const d=document.createElement('section');d.className='q';
   d.innerHTML=`<h2><span>${i+1}.</span>${q.p}</h2>`;
-  order.forEach(k=>{const b=document.createElement('button');b.className='opt';b.textContent=q.o[k];b.dataset.k=k;b.onclick=()=>pick(i,k,d);d.appendChild(b)});
+  order.forEach((k,j)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="ltr">${L[j]}</span><span class="txt"></span>`;b.querySelector('.txt').textContent=q.o[k];b.dataset.k=k;b.onclick=()=>pick(i,k,d);d.appendChild(b)});
   const fb=document.createElement('div');fb.className='fb';
   fb.innerHTML=`<p class="verdict"></p><p>${q.e}</p><div class="ex"><b>How it works in a game</b>${q.x}</div><p class="ref"><b>Reference:</b> ${q.r} · <a href="${SRC[q.s][1]}" target="_blank" rel="noopener">${SRC[q.s][0]}</a></p>`;
   d.appendChild(fb);m.appendChild(d);
@@ -133,7 +137,8 @@ function pick(i,k,d){
  if(i in answered)return;const q=Q[i];answered[i]=k===q.a;
  d.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===q.a)b.classList.add('right');else if(kk===k)b.classList.add('wrong')});
  const fb=d.querySelector('.fb');fb.classList.add('show');const v=fb.querySelector('.verdict');
- v.textContent=answered[i]?'Correct!':'Not quite.';v.className='verdict '+(answered[i]?'ok':'no');
+ const rl=d.querySelector('.opt.right .ltr').textContent;
+ v.textContent=answered[i]?`Correct! The answer is ${rl}.`:`Not quite. The answer is ${rl}.`;v.className='verdict '+(answered[i]?'ok':'no');
  score();
 }
 function score(){const n=Object.keys(answered).length,c=Object.values(answered).filter(Boolean).length;

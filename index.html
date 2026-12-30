@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NFHS Softball Rules Quiz – 150 Questions</title>
+<title>NFHS Softball Rules Quiz – 500 Questions (2027 Rules)</title>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#1d2a33;--muted:#5d6b75;--line:#e2ddd2;--accent:#0b5c8a;--ok:#1d7a46;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe9e7;--ex:#fff8e6;--exline:#e8c76a}
 *{box-sizing:border-box}
@@ -53,21 +53,19 @@ footer li{margin-bottom:4px;word-break:break-word} footer a{color:var(--accent)}
 <body>
 <header><div class="wrap">
 <h1>NFHS Softball Rules Quiz</h1>
-<p>150 questions on high school fastpitch rules (NFHS rules, used by TSSAA in Tennessee), built from official NFHS rule interpretations. Every answer shows how the rule works in a game and links its source.</p>
+<p>500 questions on high school fast pitch softball, based on the 2027 NFHS Softball Rules Book (the rules TSSAA uses in Tennessee). Every answer explains the rule, shows how it works in a game, and gives the 2027 rule number.</p>
 </div></header>
 <div class="score" id="bar"><div class="wrap"><span id="score"></span><button class="btn" id="newq">New quiz</button></div></div>
 <main id="main"></main>
 <footer>
-<p><b>About the rule numbers.</b> The NFHS renumbered parts of the rule book in 2026 (for example, obstruction moved from 8-4-3b to 8-5-2, the look-back rule from 8-7 to 8-8, and substitution rules from 3-3 to 3-2). Each reference says which year's book it comes from. Chapters follow the 2026 book.</p>
-<p><b>Sources</b> (official NFHS interpretations and training materials, as posted by state associations):</p>
+<p><b>About the rules.</b> All rule numbers refer to the 2027 NFHS Softball Rules Book. Questions marked "2027 change" cover this year's new rules: one-way electronic communication to the pitcher and/or catcher, the deflected-ball definition (2-46-3a), and the end of the requirement that the listed pitcher and catcher face the first batter (8-10-2). Questions are written in plain language and do not quote the rule book.</p>
+<p><b>Source:</b></p>
 <ol id="sources"></ol>
 <p>This is a study aid, not an official test. Always confirm against the current NFHS Softball Rules Book and Case Book.</p>
 </footer>
-<script src="q1.js"></script>
-<script src="q2.js"></script>
-<script src="q3.js"></script>
+<script src="questions.js"></script>
 <script>
-const CH={1:"Field and Equipment",2:"Definitions",3:"Players, Substitutes, Coaches and Uniforms",4:"Starting and Ending the Game",5:"Dead Ball and Suspension of Play",6:"Pitching",7:"Batting",8:"Base Running",9:"Scoring",10:"Umpires"};
+const CH={1:"Field and Equipment",2:"Definitions",3:"Players, Substitutes and Coaches",4:"Starting and Ending Game",5:"Dead Ball and Suspension of Play",6:"Pitching",7:"Batting",8:"Batter-Runner and Runner",9:"Scoring and Record Keeping",10:"Umpiring"};
 const COUNTS=[10,20,30,40,50,60,70,80,90,100,"All"];
 const L="ABCD";
 let pickN=20,pickC=0,cur=[],answered={};
